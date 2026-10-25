@@ -38,6 +38,7 @@
             rbSubjectAll = new RadioButton();
             rbInstances = new RadioButton();
             rbDelta = new RadioButton();
+            rbDeltaSync = new RadioButton();
             chkShowResults = new CheckBox();
             btnRun = new Button();
             lblStartedCaption = new Label();
@@ -199,6 +200,7 @@
             grpTests.Controls.Add(rbSubjectAll);
             grpTests.Controls.Add(rbInstances);
             grpTests.Controls.Add(rbDelta);
+            grpTests.Controls.Add(rbDeltaSync);
             grpTests.Location = new Point(730, 15);
             grpTests.Name = "grpTests";
             grpTests.Padding = new Padding(4);
@@ -265,10 +267,20 @@
             rbDelta.AutoSize = true;
             rbDelta.Location = new Point(19, 274);
             rbDelta.Name = "rbDelta";
-            rbDelta.Size = new Size(187, 29);
+            rbDelta.Size = new Size(230, 29);
             rbDelta.TabIndex = 5;
-            rbDelta.Text = "CalendarView delta";
+            rbDelta.Text = "CalendarView Delta Sync";
             rbDelta.UseVisualStyleBackColor = true;
+            // 
+            // rbDeltaSync
+            // 
+            rbDeltaSync.AutoSize = true;
+            rbDeltaSync.Location = new Point(19, 320);
+            rbDeltaSync.Name = "rbDeltaSync";
+            rbDeltaSync.Size = new Size(119, 29);
+            rbDeltaSync.TabIndex = 6;
+            rbDeltaSync.Text = "Delta Sync";
+            rbDeltaSync.UseVisualStyleBackColor = true;
             // 
             // chkShowResults
             // 
@@ -412,6 +424,7 @@
         private RadioButton rbSubjectAll;
         private RadioButton rbInstances;
         private RadioButton rbDelta;
+        private RadioButton rbDeltaSync;
         private CheckBox chkShowResults;
         private Button btnRun;
         private Label lblStartedCaption;

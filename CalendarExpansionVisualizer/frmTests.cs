@@ -36,7 +36,7 @@ namespace CalendarExpansionVisualizer
             }
 
             foreach (RadioButton rb in new[]
-                     { rbGetSchedule, rbCalendarView, rbSubjectInRange, rbSubjectAll, rbInstances, rbDelta })
+                     { rbGetSchedule, rbCalendarView, rbSubjectInRange, rbSubjectAll, rbInstances, rbDelta, rbDeltaSync })
             {
                 rb.CheckedChanged += TestSelectionChanged;
             }
@@ -162,6 +162,11 @@ namespace CalendarExpansionVisualizer
                 {
                     string res = await client.CalendarViewDeltaAsync(flow, upn, start, end, CancellationToken.None);
                     AppendResult(output, "CalendarView delta", res, showResults);
+                }
+                else if (rbDeltaSync.Checked)
+                {
+                    string res = await client.EventsDeltaSyncAsync(flow, upn, CancellationToken.None);
+                    AppendResult(output, "Delta Sync", res, showResults);
                 }
             }
             catch (Exception ex)

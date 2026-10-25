@@ -1321,6 +1321,51 @@ namespace CalendarExpansionVisualizer
             return SendGetRawAsync(url, cancellationToken, TimeZoneInfo.Local.Id);
         }
 
+        /// <summary>
+        /// Initial delta sync of the events collection (/events/delta, no calendarView).
+        /// Follows @odata.nextLink pages until a deltaLink is returned or the page cap is hit.
+        /// </summary>
+        public async Task<string> EventsDeltaSyncAsync(
+            AuthFlow flow, string? upn, CancellationToken cancellationToken)
+        {
+            const int MaxPages = 20;
+            var result = new StringBuilder();
+            string? url = $"{MailboxBase(flow, upn)}/events/delta" +
+                          "?$select=id,subject,start,end,type,seriesMasterId,isCancelled,lastModifiedDateTime";
+            int page = 0;
+
+            while (url is not null && page < MaxPages)
+            {
+                page++;
+                string raw = await SendGetRawAsync(url, cancellationToken, TimeZoneInfo.Local.Id);
+                result.AppendLine($"--- Page {page} ---").AppendLine(raw);
+
+                int split = raw.IndexOf("\r\n", StringComparison.Ordinal);
+                string body = split >= 0 ? raw[(split + 2)..] : raw;
+                url = null;
+                try
+                {
+                    using JsonDocument doc = JsonDocument.Parse(body);
+                    if (doc.RootElement.ValueKind == JsonValueKind.Object &&
+                        doc.RootElement.TryGetProperty("@odata.nextLink", out JsonElement next) &&
+                        next.ValueKind == JsonValueKind.String)
+                    {
+                        url = next.GetString();
+                    }
+                }
+                catch (JsonException)
+                {
+                }
+            }
+
+            if (url is not null)
+            {
+                result.AppendLine($"Stopped after {MaxPages} pages; more pages remain.");
+            }
+
+            return result.ToString();
+        }
+
         public void Dispose() => _http.Dispose();
     }
 }

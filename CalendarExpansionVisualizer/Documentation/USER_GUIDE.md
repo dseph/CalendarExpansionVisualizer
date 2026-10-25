@@ -184,8 +184,16 @@ Select one test at a time:
 | **Search all events for subject** | Searches the mailbox for events with an exact subject | Subject. |
 | **Event instances in range** | Lists `/events/{id}/instances` | Start, End, and Event ID. |
 | **CalendarView delta** | Calls `calendarView/delta` | Start and End. |
+| **Delta Sync** | Calls `/events/delta` on the user's calendar (not a calendarView) and follows `@odata.nextLink` pages, up to 20 pages. The final page contains the `@odata.deltaLink` token. | None. The Start and End fields are disabled and ignored. |
 
 The form enables only the inputs relevant to the selected test. Invalid or missing subject, schedule, or event ID values are reported as skipped test results. The date End must be after Start.
+
+**Delta Sync notes:**
+
+- Each page is shown separately in the results, labeled `--- Page n ---`. If 20 pages are reached and more remain, the output says so.
+- It is an initial sync of the events collection. It returns events, including recurring series masters and cancelled items, and is not limited to a date window.
+- Microsoft Graph documents event delta only for `calendarView`. A plain `/events/delta` request may be rejected for some tenants. If so, the HTTP error appears in the results box.
+- Output can contain private mailbox data and, when logging is enabled, is also written to the log. See the logging and privacy section.
 
 Use **Show results in text box** to control whether formatted results are displayed. HTTP status lines are shown with response bodies; JSON bodies are pretty-printed and colorized. When results are hidden, the full request/response detail remains available in the configured log only if logging is enabled.
 
