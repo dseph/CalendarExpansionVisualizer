@@ -63,7 +63,7 @@ The OAuth `Authorization` header is redacted, but the log is not a sanitized aud
 - Review the selected mailbox and date range before running a query.
 - The application reads calendar data but does not intentionally modify calendar items.
 
-## Main window
+## Main window 
 
 ### Authentication group
 
